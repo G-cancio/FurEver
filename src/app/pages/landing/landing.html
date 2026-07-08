@@ -1,0 +1,53 @@
+<app-header></app-header>
+
+<div class="landing-container">
+  
+  <section class="hero-section">
+    <div class="hero-text">
+      <h1>Encontre o amor da sua vida. 🐾</h1>
+      <p>Muitos focinhos fofos e corações puros estão esperando por um lar quentinho. Que tal conhecer seu novo melhor amigo hoje mesmo?</p>
+      
+      <div class="cta-buttons">
+        <!-- Mantido apenas o botão principal com animação -->
+        <button (click)="irParaLogin()" class="btn-primary-landing">Quero Adotar</button>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img src="/landing-pets.jpg" alt="Peludinhos fofos do FurEver">
+    </div>
+  </section>
+
+  <!-- NOVA SEÇÃO: Sobre Nós -->
+  <section id="sobre-nos" class="about-section">
+    <h2>Sobre Nós</h2>
+    <p class="about-text">
+      Milhares de animais são abandonados diariamente nas ruas, enfrentando o frio, a fome e a solidão. No FurEver, acreditamos que todo peludinho merece uma segunda chance. Conectamos protetores a famílias dispostas a dar um lar seguro, transformando o abandono em histórias de amor e fidelidade eterna.
+    </p>
+  </section>
+
+  <!-- ID adicionado para o link do menu funcionar -->
+  <section id="funciona" class="steps-section">
+    <h2>Como funciona o FurEver?</h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-icon">🔍</div>
+        <h3>1. Busque seu Pet</h3>
+        <p>Explore fotos e perfis detalhados de animais que combinam com seu estilo de vida e espaço.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">📝</div>
+        <h3>2. Faça o Cadastro</h3>
+        <p>Crie sua conta de forma segura para manifestar interesse e conversar com os responsáveis.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">🏠</div>
+        <h3>3. Mude uma Vida</h3>
+        <p>Conclua o processo de adoção responsável e leve um mar de carinho para dentro da sua casa.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<app-footer></app-footer>

@@ -1,0 +1,53 @@
+.main-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 10%;
+  background-color: #fff;
+  border-top: 1px solid #eaddcf;
+  color: #7c6a5a;
+  font-size: 0.9rem;
+}
+
+/* Garante que cada bloco ocupe um terço para alinhar perfeitamente */
+.footer-left, .footer-center, .footer-right {
+  flex: 1;
+}
+
+.footer-left {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.footer-center {
+  text-align: center;
+}
+
+.footer-right {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.instagram-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #7c6a5a;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.instagram-link:hover {
+  color: #c1834f;
+}
+
+.footer-right a {
+  color: #c1834f;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-right a:hover {
+  text-decoration: underline;
+}

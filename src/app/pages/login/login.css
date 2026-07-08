@@ -1,0 +1,167 @@
+/* FORÇA O RETORNO AO TOPO E ELIMINA ESPAÇOS DO NAVEGADOR */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.auth-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background-color: #fdfbf7; /* Fundo creme quentinho */
+  font-family: sans-serif;
+  overflow: hidden; /* Remove as barras de rolagem e trava a tela */
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* LADO ESQUERDO: Preenchimento total focando na cabeça do pet */
+.auth-sidebar {
+  flex: 1;
+  height: 100%;
+  
+  background: linear-gradient(135deg, rgba(230, 175, 126, 0.8) 0%, rgba(193, 131, 79, 0.85) 100%), 
+              url('/login-dog.jpg') no-repeat; 
+              
+  background-size: cover; /* Preenche 100% da metade esquerda sem deixar faixas */
+  background-position: center top; /* Alinha pelo topo da foto, mostrando os olhos e orelhas do cachorro */
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  color: #fff;
+  text-align: center;
+}
+
+.sidebar-content h2 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  font-weight: bold;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+  animation: pulse 3s infinite ease-in-out;
+}
+
+.sidebar-content p {
+  font-size: 1.2rem;
+  max-width: 400px;
+  line-height: 1.6;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+}
+
+/* LADO DIREITO */
+.auth-form-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.form-box {
+  width: 100%;
+  max-width: 400px;
+  color: #4a3728; /* Marrom quentinho para os textos */
+}
+
+.form-box h3 {
+  font-size: 2rem;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: #7c6a5a;
+  margin-bottom: 30px;
+}
+
+.input-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.input-group input {
+  padding: 12px;
+  border: 2px solid #eaddcf;
+  border-radius: 12px;
+  background-color: #fff;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+  border-color: #c1834f; /* Foco em tom caramelo */
+}
+
+.form-options {
+  margin-bottom: 25px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.checkbox-label a {
+  color: #c1834f;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* BOTÃO PRINCIPAL AMIGÁVEL */
+.btn-primary {
+  width: 100%;
+  padding: 14px;
+  background-color: #c1834f; /* Tom caramelo/mel amigável */
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(193, 131, 79, 0.2);
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #a76a3a;
+  transform: scale(1.02);
+}
+
+.btn-primary:disabled {
+  background-color: #cbd5e1;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.switch-text {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.9rem;
+}
+
+.switch-text a {
+  color: #c1834f;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
