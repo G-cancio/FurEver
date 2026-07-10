@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { Header } from '../../components/header/header'; // Verifique se o caminho das pastas está correto
-import { Footer } from '../../components/footer/footer'; // Verifique se o caminho das pastas está correto
+import { Header } from '../../components/header/header';
+import { Footer } from '../../components/footer/footer';
 
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [Header, Footer], // Adicione Header e Footer aqui
+  imports: [Header, Footer],
   templateUrl: './landing.html',
   styleUrl: './landing.css'
 })

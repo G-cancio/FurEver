@@ -10,6 +10,6 @@ import { Footer } from './components/footer/footer';
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App { // <-- Mudado de AppComponent para App para bater com o seu main.ts
+export class App {
   title = 'FurEver';
 }

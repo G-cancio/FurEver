@@ -9,7 +9,6 @@
   font-size: 0.9rem;
 }
 
-/* Garante que cada bloco ocupe um terço para alinhar perfeitamente */
 .footer-left, .footer-center, .footer-right {
   flex: 1;
 }
@@ -50,4 +49,111 @@
 
 .footer-right a:hover {
   text-decoration: underline;
+}
+
+.footer-lgpd-btn {
+  background: none;
+  border: none;
+  color: #7c6a5a;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+}
+
+.footer-lgpd-btn:hover {
+  color: #c1834f;
+}
+
+.lgpd-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.lgpd-modal {
+  background-color: #fff;
+  width: 90%;
+  max-width: 500px;
+  max-height: 80vh;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+  animation: lgpdUp 0.25s ease-out;
+}
+
+@keyframes lgpdUp {
+  from { transform: translateY(15px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.lgpd-header {
+  padding: 20px;
+  border-bottom: 1px solid #eaddcf;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.lgpd-header h3 {
+  margin: 0;
+  color: #4a3728;
+  font-size: 1.25rem;
+}
+
+.lgpd-close {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: #7c6a5a;
+  cursor: pointer;
+}
+
+.lgpd-body {
+  padding: 20px;
+  overflow-y: auto;
+  text-align: left;
+  color: #4a3728;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.lgpd-body h4 {
+  margin: 15px 0 5px 0;
+  color: #c1834f;
+}
+
+.lgpd-body p {
+  margin: 0 0 10px 0;
+}
+
+.lgpd-footer {
+  padding: 15px 20px;
+  border-top: 1px solid #eaddcf;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.lgpd-btn-entendi {
+  background-color: #c1834f;
+  color: #fff;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.lgpd-btn-entendi:hover {
+  background-color: #a46a3b;
 }

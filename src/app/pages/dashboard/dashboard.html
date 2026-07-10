@@ -1,0 +1,173 @@
+<div class="dash-container">
+  <header class="dash-header">
+    <div class="dash-header-left">
+      <img src="/logo.png" alt="FurEver Logo" class="dash-logo" (click)="atualizarAba('pets')" style="cursor: pointer;">
+      <nav class="dash-nav-menu">
+        <button class="dash-nav-link" [class.active]="abaAtiva() === 'pets'" (click)="atualizarAba('pets')">Nossos Filhotes</button>
+        <button class="dash-nav-link" [class.active]="abaAtiva() === 'perfil'" (click)="atualizarAba('perfil')">Meu Perfil</button>
+      </nav>
+    </div>
+    <button class="dash-btn-logout" (click)="sair()">Sair</button>
+  </header>
+
+  @if (abaAtiva() === 'pets') {
+    <div class="dash-content">
+      <h2 class="dash-welcome-title">Lindos filhotes disponíveis no nosso Petshop! 🐾</h2>
+
+      <div class="carousel-container">
+        <div class="carousel-track">
+          <div class="carousel-slide">
+            <img [src]="petExibido().imagem" [alt]="petExibido().nome" class="carousel-img">
+            
+            <div class="carousel-info-overlay">
+              <h3 class="carousel-pet-name">{{ petExibido().nome }}, {{ petExibido().idade }}</h3>
+              <p class="carousel-pet-price">R$ {{ petExibido().preco.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) }}</p>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="carousel-btn prev" (click)="mudarSlideManualmente(-1)">‹</button>
+        <button type="button" class="carousel-btn next" (click)="mudarSlideManualmente(1)">›</button>
+
+        <div class="carousel-indicators">
+          @for (pet of petsDestaque; track pet.id; let i = $index) {
+            <span 
+              class="carousel-dot" 
+              [class.active]="i === indiceAtivo()"
+              (click)="irParaSlide(i)">
+            </span>
+          }
+        </div>
+      </div>
+
+      <section class="opt1-section">
+        <div class="opt1-filter-bar">
+          <select class="opt1-select" [value]="filtroTipo()" (change)="filtrarTipo($event)">
+            <option value="todos">Espécie (Todas)</option>
+            <option value="cachorro">Cachorros</option>
+            <option value="gato">Gatos</option>
+            <option value="coelho">Coelhos</option>
+            <option value="roedor">Roedores</option>
+            <option value="ave">Aves</option>
+            <option value="réptil">Répteis</option>
+            <option value="exótico">Exóticos / Mini Fazenda</option>
+          </select>
+          
+          <select class="opt1-select" [value]="filtroIdade()" (change)="filtrarIdade($event)">
+            <option value="todos">Idade (Todas)</option>
+            <option value="filhote">Filhote</option>
+            <option value="adulto">Adulto</option>
+          </select>
+
+          <select class="opt1-select" [value]="filtroGenero()" (change)="filtrarGenero($event)">
+            <option value="todos">Gênero (Todos)</option>
+            <option value="macho">Macho</option>
+            <option value="fêmea">Fêmea</option>
+          </select>
+        </div>
+
+        <div class="opt1-grid">
+          @for (pet of petsFiltrados(); track pet.id) {
+            <div class="opt1-card" (click)="abrirModal(pet)" style="cursor: pointer;">
+              <img [src]="pet.imagem" [alt]="pet.nome" class="opt1-img">
+              <div class="opt1-info">
+                <h4 class="opt1-name">{{ pet.nome }}</h4>
+                <p class="opt1-details">{{ pet.raca }} • {{ pet.idade }} • {{ pet.genero }}</p>
+                <p class="opt1-price">R$ {{ pet.preco.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) }}</p>
+                <span class="badge-negociavel">Preço negociável na loja</span>
+              </div>
+            </div>
+          } @empty {
+            <p class="sem-resultados">Nenhum animalzinho encontrado com esses filtros. 🐾</p>
+          }
+        </div>
+      </section>
+    </div>
+  }
+
+  @if (abaAtiva() === 'perfil' && usuarioLogado()) {
+    <div class="profile-content">
+      <div class="profile-card">
+        <div class="profile-sidebar-avatar">
+          <div class="avatar-circle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </div>
+          <h3 class="profile-username-title">{{ usuarioLogado().username }}</h3>
+          <p class="profile-badge-user">
+            {{ usuarioLogado().username === 'Administrador FurEver' ? 'Administrador' : 'Cliente FurEver' }}
+          </p>
+        </div>
+
+        <div class="profile-form-area">
+          <h2 class="profile-section-title">Minhas Informações Básicas</h2>
+          <p class="profile-section-subtitle">Mantenha seus dados atualizados para contato e emissão do certificado de compra do seu novo companheiro.</p>
+
+          <form (submit)="salvarPerfil($event)" class="profile-form">
+            <div class="profile-input-group">
+              <label class="profile-label">Nome Completo</label>
+              <input type="text" name="perfilNome" [value]="usuarioLogado().username" class="profile-input" required>
+            </div>
+
+            <div class="profile-input-group">
+              <label class="profile-label">E-mail de Contato</label>
+              <input type="email" name="perfilEmail" [value]="usuarioLogado().email" class="profile-input" required>
+            </div>
+
+            <div class="profile-input-group">
+              <label class="profile-label">Telefone / WhatsApp</label>
+              <input type="tel" name="perfilTelefone" [value]="usuarioLogado().phone" class="profile-input" required>
+            </div>
+
+            @if (mensagemSucessoPerfil()) {
+              <p class="profile-msg-sucesso">{{ mensagemSucessoPerfil() }}</p>
+            }
+
+            <button type="submit" class="profile-btn-salvar">Salvar Alterações</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (petSelecionado(); as pet) {
+    <div class="modal-overlay" (click)="fecharModal()">
+      <div class="modal-container" (click)="$event.stopPropagation()">
+        <button class="modal-btn-fechar" (click)="fecharModal()">&times;</button>
+        
+        <div class="modal-body">
+          <img [src]="pet.imagem" [alt]="pet.nome" class="modal-img">
+          
+          <div class="modal-info">
+            <h3 class="modal-title">{{ pet.nome }}</h3>
+            <span class="modal-badge">{{ pet.tipo }}</span>
+            
+            <ul class="modal-details-list">
+              <li><strong>Raça:</strong> {{ pet.raca }}</li>
+              <li><strong>Idade:</strong> {{ pet.idade }}</li>
+              <li><strong>Gênero:</strong> {{ pet.genero }}</li>
+              <li><strong>Valor base:</strong> <span class="modal-price-highlight">R$ {{ pet.preco.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) }}</span></li>
+              <li class="txt-obs-pagamento">*O acerto financeiro será efetuado na loja. Valores sujeitos a descontos e acordos presenciais!</li>
+            </ul>
+
+            <p class="modal-bio">
+              Olá! Sou saudável, vermifugado e estou ansioso para ir para um novo lar. Clique no botão abaixo para manifestar seu interesse!
+            </p>
+
+            @if (!mensagemAdocao()) {
+              <button class="modal-btn-adotar" (click)="solicitarCompra(pet.nome)">Quero Adotar</button>
+            } @else {
+              <div class="card-sucesso-adocao">
+                <p>{{ mensagemAdocao() }}</p>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>
+
+<app-footer></app-footer>

@@ -1,35 +1,27 @@
-/* FORÇA O RETORNO AO TOPO E ELIMINA ESPAÇOS DO NAVEGADOR */
-html, body {
-  margin: 0;
-  padding: 0;
-  height: 100%;
-  width: 100%;
-  overflow: hidden;
-}
-
 .auth-container {
   display: flex;
+  position: fixed;
+  top: 0;
+  left: 0;
   height: 100vh;
   width: 100vw;
-  background-color: #fdfbf7; /* Fundo creme quentinho */
+  background-color: #fdfbf7;
   font-family: sans-serif;
-  overflow: hidden; /* Remove as barras de rolagem e trava a tela */
+  overflow: hidden;
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  z-index: 9999;
 }
 
-/* LADO ESQUERDO: Preenchimento total focando na cabeça do pet */
 .auth-sidebar {
   flex: 1;
   height: 100%;
-  
+  position: relative;
   background: linear-gradient(135deg, rgba(230, 175, 126, 0.8) 0%, rgba(193, 131, 79, 0.85) 100%), 
               url('/login-dog.jpg') no-repeat; 
-              
-  background-size: cover; /* Preenche 100% da metade esquerda sem deixar faixas */
-  background-position: center top; /* Alinha pelo topo da foto, mostrando os olhos e orelhas do cachorro */
-  
+  background-size: cover;
+  background-position: center top;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -38,7 +30,29 @@ html, body {
   text-align: center;
 }
 
-.sidebar-content h2 {
+.auth-back-btn {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+  backdrop-filter: blur(4px);
+  z-index: 10;
+}
+
+.auth-back-btn:hover {
+  background-color: rgba(255, 255, 255, 0.4);
+  transform: translateX(-3px);
+}
+
+.auth-sidebar-title {
   font-size: 3rem;
   margin-bottom: 20px;
   font-weight: bold;
@@ -46,14 +60,13 @@ html, body {
   animation: pulse 3s infinite ease-in-out;
 }
 
-.sidebar-content p {
+.auth-sidebar-text {
   font-size: 1.2rem;
   max-width: 400px;
   line-height: 1.6;
   text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
 }
 
-/* LADO DIREITO */
 .auth-form-container {
   flex: 1;
   display: flex;
@@ -62,35 +75,41 @@ html, body {
   padding: 40px;
 }
 
-.form-box {
+.auth-form-box {
   width: 100%;
   max-width: 400px;
-  color: #4a3728; /* Marrom quentinho para os textos */
+  color: #4a3728;
 }
 
-.form-box h3 {
+.auth-form-box form {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-form-title {
   font-size: 2rem;
   margin-bottom: 5px;
 }
 
-.subtitle {
+.auth-form-subtitle {
   color: #7c6a5a;
   margin-bottom: 30px;
 }
 
-.input-group {
+.auth-input-group {
   margin-bottom: 20px;
   display: flex;
   flex-direction: column;
 }
 
-.input-group label {
+.auth-input-label {
   font-weight: 600;
   margin-bottom: 8px;
   font-size: 0.9rem;
 }
 
-.input-group input {
+.auth-input {
+  width: 100%;
   padding: 12px;
   border: 2px solid #eaddcf;
   border-radius: 12px;
@@ -98,17 +117,60 @@ html, body {
   font-size: 1rem;
   outline: none;
   transition: border-color 0.2s;
+  box-sizing: border-box;
 }
 
-.input-group input:focus {
-  border-color: #c1834f; /* Foco em tom caramelo */
+.auth-input:focus {
+  border-color: #c1834f;
 }
 
-.form-options {
+.senha-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.input-senha {
+  padding-right: 46px;
+}
+
+.btn-olho-svg {
+  position: absolute;
+  right: 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: #7c6a5a;
+  transition: color 0.2s, transform 0.1s;
+}
+
+.btn-olho-svg svg {
+  width: 22px;
+  height: 22px;
+}
+
+.btn-olho-svg:hover {
+  color: #c1834f;
+}
+
+.btn-olho-svg:active {
+  transform: scale(0.9);
+}
+
+.btn-olho-svg:focus {
+  outline: none;
+}
+
+.auth-form-options {
   margin-bottom: 25px;
 }
 
-.checkbox-label {
+.auth-checkbox-label {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -116,17 +178,16 @@ html, body {
   cursor: pointer;
 }
 
-.checkbox-label a {
+.auth-policy-link {
   color: #c1834f;
   text-decoration: none;
   font-weight: 600;
 }
 
-/* BOTÃO PRINCIPAL AMIGÁVEL */
-.btn-primary {
+.auth-btn-submit {
   width: 100%;
   padding: 14px;
-  background-color: #c1834f; /* Tom caramelo/mel amigável */
+  background-color: #c1834f;
   border: none;
   border-radius: 12px;
   color: white;
@@ -137,24 +198,34 @@ html, body {
   transition: transform 0.2s, background-color 0.2s;
 }
 
-.btn-primary:hover:not(:disabled) {
+.auth-btn-submit:hover:not(:disabled) {
   background-color: #a76a3a;
   transform: scale(1.02);
 }
 
-.btn-primary:disabled {
+.auth-btn-submit:disabled {
   background-color: #cbd5e1;
   box-shadow: none;
   cursor: not-allowed;
 }
 
-.switch-text {
+.auth-error-message {
+  color: #dc2626;
+  font-size: 0.85rem;
+  font-weight: 600;
   text-align: center;
-  margin-top: 20px;
+  margin-top: 10px;
+  height: 18px;
+  line-height: 18px;
+}
+
+.auth-switch-text {
+  text-align: center;
+  margin-top: 15px;
   font-size: 0.9rem;
 }
 
-.switch-text a {
+.auth-switch-link {
   color: #c1834f;
   font-weight: bold;
   cursor: pointer;
@@ -164,4 +235,113 @@ html, body {
 @keyframes pulse {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.04); }
+}
+
+.auth-lgpd-inline-btn {
+  background: none;
+  border: none;
+  color: #c1834f;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0;
+  cursor: pointer;
+  font-family: sans-serif;
+}
+
+.auth-lgpd-inline-btn:hover {
+  text-decoration: underline;
+}
+
+.lgpd-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20000;
+}
+
+.lgpd-modal {
+  background-color: #fff;
+  width: 90%;
+  max-width: 500px;
+  max-height: 80vh;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+  animation: lgpdUp 0.25s ease-out;
+}
+
+@keyframes lgpdUp {
+  from { transform: translateY(15px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.lgpd-header {
+  padding: 20px;
+  border-bottom: 1px solid #eaddcf;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.lgpd-header h3 {
+  margin: 0;
+  color: #4a3728;
+  font-size: 1.25rem;
+}
+
+.lgpd-close {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: #7c6a5a;
+  cursor: pointer;
+}
+
+.lgpd-body {
+  padding: 20px;
+  overflow-y: auto;
+  text-align: left;
+  color: #4a3728;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.lgpd-body h4 {
+  margin: 15px 0 5px 0;
+  color: #c1834f;
+}
+
+.lgpd-body p {
+  margin: 0 0 10px 0;
+}
+
+.lgpd-footer {
+  padding: 15px 20px;
+  border-top: 1px solid #eaddcf;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.lgpd-btn-entendi {
+  background-color: #c1834f;
+  color: #fff;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.lgpd-btn-entendi:hover {
+  background-color: #a46a3b;
 }

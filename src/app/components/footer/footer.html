@@ -1,6 +1,5 @@
 <footer class="main-footer">
   
-  <!-- Lado Esquerdo: Instagram com Ícone SVG integrado -->
   <div class="footer-left">
     <a href="https://www.instagram.com/_gcancio/" target="_blank" class="instagram-link" title="Siga no Instagram">
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
@@ -10,13 +9,40 @@
     </a>
   </div>
 
-  <!-- Centro: Direitos Reservados -->
   <div class="footer-center">
     <p>&copy; 2026 FurEver. Todos os direitos reservados.</p>
   </div>
 
-  <!-- Lado Direito: LGPD -->
   <div class="footer-right">
-    <a href="https://www.gov.br/esporte/pt-br/acesso-a-informacao/lgpd" target="_blank">Privacidade (LGPD)</a>
+    <button class="footer-lgpd-btn" (click)="abrirLgpd()">Privacidade (LGPD)</button>
   </div>
 </footer>
+
+@if (exibirModalLgpd()) {
+  <div class="lgpd-overlay" (click)="fecharLgpd()">
+    <div class="lgpd-modal" (click)="$event.stopPropagation()">
+      <div class="lgpd-header">
+        <h3>Aviso de Privacidade e LGPD 🐾</h3>
+        <button class="lgpd-close" (click)="fecharLgpd()">&times;</button>
+      </div>
+      <div class="lgpd-body">
+        <p>No <strong>FurEver</strong>, levamos a sério a segurança dos seus dados. Esta política explica como cuidamos das suas informações:</p>
+        
+        <h4>1. Quais dados coletamos?</h4>
+        <p>Coletamos apenas os dados necessários para o seu cadastro e contato sobre as adoções, como nome, e-mail, telefone e localização.</p>
+
+        <h4>2. Como usamos seus dados?</h4>
+        <p>Seus dados são usados exclusivamente para conectar você aos protetores dos pets e garantir um processo de adoção seguro e responsável.</p>
+
+        <h4>3. Compartilhamento</h4>
+        <p>Nós não vendemos e não compartilhamos seus dados pessoais com terceiros ou empresas de publicidade.</p>
+
+        <h4>4. Seus Direitos</h4>
+        <p>Você pode, a qualquer momento, solicitar a alteração ou a exclusão definitiva dos seus dados da nossa plataforma entrando em contato conosco.</p>
+      </div>
+      <div class="lgpd-footer">
+        <button class="lgpd-btn-entendi" (click)="fecharLgpd()">Entendi</button>
+      </div>
+    </div>
+  </div>
+}

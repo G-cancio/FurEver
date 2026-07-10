@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -9,46 +10,69 @@ import { Component } from '@angular/core';
 })
 export class Login {
   isLoginMode = true;
+  erroMensagem = '';
+  esconderSenha = true; 
+  exibirModalLgpd = signal(false);
 
-  // Alterna entre tela de Login e de Cadastro
-  toggleMode() {
-    this.isLoginMode = !this.isLoginMode;
+  constructor(private router: Router) {}
+
+  voltarParaHome() {
+    this.router.navigate(['/']);
   }
 
-  // Lógica de Login
+  toggleJanelaSenha() {
+    this.esconderSenha = !this.esconderSenha;
+  }
+
+  toggleMode() {
+    this.isLoginMode = !this.isLoginMode;
+    this.erroMensagem = '';
+    this.esconderSenha = true; 
+  }
+
+  abrirLgpd() {
+    this.exibirModalLgpd.set(true);
+  }
+
+  fecharLgpd() {
+    this.exibirModalLgpd.set(false);
+  }
+
   onLogin(event: Event) {
     event.preventDefault();
-    const formData = new FormData(event.target as HTMLFormElement);
+    this.erroMensagem = '';
+
+    const form = event.target as HTMLFormElement;
+    const formData = new FormData(form);
     const user = formData.get('username') as string;
     const pass = formData.get('password') as string;
-    const rememberMe = formData.get('rememberMe') !== null;
+    
+    const rememberMeInput = form.querySelector('input[name="rememberMe"]') as HTMLInputElement;
+    const rememberMe = rememberMeInput ? rememberMeInput.checked : false;
 
-    // 1. Validar Admin Padrão
     if (user === 'admin' && pass === '123456') {
       this.salvarSessao(user, rememberMe);
-      alert('Bem-vindo, Administrador! 🐾');
-      // Próximo passo: Redirecionar para Home
+      this.router.navigate(['/dashboard']);
       return;
     }
 
-    // 2. Validar Usuários do LocalStorage
     const usuariosSalvos = JSON.parse(localStorage.getItem('usuarios') || '[]');
     const usuarioExiste = usuariosSalvos.find((u: any) => u.username === user && u.password === pass);
 
     if (usuarioExiste) {
       this.salvarSessao(user, rememberMe);
-      alert(`Que bom te ver de volta, ${user}! 🐾`);
-      // Próximo passo: Redirecionar para Home
+      this.router.navigate(['/dashboard']);
     } else {
-      alert('Usuário ou senha incorretos!');
+      this.erroMensagem = 'Usuário ou senha incorretos!';
     }
   }
 
-  // Lógica de Cadastro
   onRegister(event: Event) {
     event.preventDefault();
     const formData = new FormData(event.target as HTMLFormElement);
     const user = formData.get('regUsername') as string;
+    const email = formData.get('regEmail') as string;
+    const phone = formData.get('regPhone') as string;
     const pass = formData.get('regPassword') as string;
 
     if (pass.length < 6) {
@@ -58,22 +82,23 @@ export class Login {
 
     const usuariosSalvos = JSON.parse(localStorage.getItem('usuarios') || '[]');
     
-    // Evitar usuários com o mesmo nome
     const jaExiste = usuariosSalvos.some((u: any) => u.username === user);
-    if (jaExiste || user === 'admin') {
+    if (jaExiste || user.toLowerCase() === 'admin') {
       alert('Este nome de usuário já está sendo usado!');
       return;
     }
 
-    // Adiciona e salva no LocalStorage
-    usuariosSalvos.push({ username: user, password: pass });
+    usuariosSalvos.push({ 
+      username: user, 
+      email: email, 
+      phone: phone, 
+      password: pass 
+    });
+    
     localStorage.setItem('usuarios', JSON.stringify(usuariosSalvos));
-
-    alert('Cadastro realizado com sucesso! Agora faça o seu login.');
-    this.isLoginMode = true; // Volta para o modo login automaticamente
+    this.isLoginMode = true; 
   }
 
-  // Salva o estado de conexão baseado no "Sempre conectado"
   private salvarSessao(username: string, rememberMe: boolean) {
     if (rememberMe) {
       localStorage.setItem('usuarioLogado', username);
