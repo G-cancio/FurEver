@@ -133,16 +133,48 @@
   color: #7c6a5a;
 }
 
+/* RESPONSIVIDADE */
 @media (max-width: 968px) {
   .hero-section {
     flex-direction: column-reverse;
     text-align: center;
-    padding: 60px 5%;
+    padding: 40px 20px;
+    gap: 30px;
+  }
+  .hero-text h1 {
+    font-size: 2.2rem;
+  }
+  .hero-text p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
   }
   .cta-buttons {
     justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .btn-primary-landing {
+    padding: 12px 30px;
+    font-size: 1rem;
+    width: 100%;
+    max-width: 280px;
+    box-sizing: border-box;
   }
   .about-section, .steps-section {
-    padding: 60px 5%;
+    padding: 50px 20px;
+  }
+  .about-section h2, .steps-section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+  }
+  .about-text {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .steps-grid {
+    gap: 20px;
+  }
+  .step-card {
+    padding: 25px 20px;
   }
 }

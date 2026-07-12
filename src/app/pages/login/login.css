@@ -1,33 +1,29 @@
 .auth-container {
   display: flex;
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 100vh;
   width: 100vw;
+  height: 100vh;
   background-color: #fdfbf7;
   font-family: sans-serif;
-  overflow: hidden;
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  z-index: 9999;
 }
 
 .auth-sidebar {
-  flex: 1;
+  width: 50%;
   height: 100%;
   position: relative;
-  background: linear-gradient(135deg, rgba(230, 175, 126, 0.8) 0%, rgba(193, 131, 79, 0.85) 100%), 
+  background: linear-gradient(135deg, rgba(230, 175, 126, 0.7) 0%, rgba(193, 131, 79, 0.75) 100%), 
               url('/login-dog.jpg') no-repeat; 
   background-size: cover;
-  background-position: center top;
+  background-position: center;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 40px;
   color: #fff;
   text-align: center;
+  box-sizing: border-box;
 }
 
 .auth-back-btn {
@@ -68,11 +64,12 @@
 }
 
 .auth-form-container {
-  flex: 1;
+  width: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 40px;
+  box-sizing: border-box;
 }
 
 .auth-form-box {
@@ -344,4 +341,30 @@
 
 .lgpd-btn-entendi:hover {
   background-color: #a46a3b;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 800px) {
+  .auth-sidebar {
+    display: none;
+  }
+  .auth-container {
+    width: 100%;
+    padding: 20px;
+  }
+  .auth-form-container {
+    padding: 30px 20px;
+    width: 100%;
+  }
+  .auth-form-title {
+    font-size: 1.75rem;
+  }
+  .auth-back-btn {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    background-color: #c1834f;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
 }
