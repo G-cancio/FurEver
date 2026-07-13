@@ -83,6 +83,8 @@ ng test
 
 A aplicação ficará disponível em `http://localhost:4200`.
 
+O site está hospedado pelo Vercel em https://fur-ever-sigma.vercel.app/
+
 ## 📌 Observações
 
 - Os dados dos pets (`petsDestaque`) estão mockados diretamente no componente `Dashboard` — não há integração com API externa.
