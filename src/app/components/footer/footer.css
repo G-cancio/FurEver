@@ -157,3 +157,21 @@
 .lgpd-btn-entendi:hover {
   background-color: #a46a3b;
 }
+
+@media (max-width: 550px) {
+  .main-footer {
+    flex-direction: column;
+    gap: 15px;
+    padding: 25px 16px;
+    text-align: center;
+  }
+
+  .footer-left,
+  .footer-center,
+  .footer-right {
+    flex: none;
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}

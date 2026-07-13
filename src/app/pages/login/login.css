@@ -2,6 +2,7 @@
   display: flex;
   width: 100vw;
   height: 100vh;
+  position: relative;
   background-color: #fdfbf7;
   font-family: sans-serif;
   margin: 0;
@@ -70,8 +71,8 @@
   justify-content: center;
   padding: 40px;
   box-sizing: border-box;
+  overflow-y: auto;
 }
-
 .auth-form-box {
   width: 100%;
   max-width: 400px;
@@ -343,7 +344,8 @@
   background-color: #a46a3b;
 }
 
-/* RESPONSIVIDADE */
+/************** RESPONSIVIDADE **************/
+
 @media (max-width: 800px) {
   .auth-sidebar {
     display: none;
@@ -353,7 +355,7 @@
     padding: 20px;
   }
   .auth-form-container {
-    padding: 30px 20px;
+    padding: 80px 20px 30px;
     width: 100%;
   }
   .auth-form-title {

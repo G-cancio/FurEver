@@ -190,7 +190,7 @@
 
 .opt1-section {
   width: 100%;
-  max-width: 1400px; /* Expandido para dar espaço para até 5 colunas */
+  max-width: 1400px;
   margin-top: 50px;
 }
 
@@ -221,33 +221,31 @@
   box-shadow: 0 0 0 3px rgba(193, 131, 79, 0.15);
 }
 
-/* BASE DO GRID (Garante a distribuição correta de colunas) */
 .opt1-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr); /* Padrão inicial com 3 colunas */
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
   width: 100%;
 }
 
-/* Responsividade adaptativa para telas maiores */
+/************** RESPONSIVIDADE **************/
 @media (min-width: 1024px) {
   .opt1-grid {
-    grid-template-columns: repeat(4, 1fr); /* 4 colunas em telas médias/grandes */
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
 @media (min-width: 1400px) {
   .opt1-grid {
-    grid-template-columns: repeat(5, 1fr); /* 5 colunas em monitores bem amplos */
+    grid-template-columns: repeat(5, 1fr);
   }
 }
 
-/* AJUSTE DO TAMANHO DA FOTO (Impede que o pet fique cortado ou achatado) */
 .opt1-img {
   width: 100%;
   height: 200px; 
   object-fit: cover;
-  object-position: center 20%; /* Foca levemente mais no topo para enquadrar a cabeça do pet */
+  object-position: center 20%;
 }
 
 .opt1-card {
@@ -641,7 +639,6 @@
   line-height: 1.3;
 }
 
-/* RESPONSIVIDADE */
 @media (max-width: 768px) {
   .dash-header {
     flex-direction: column;

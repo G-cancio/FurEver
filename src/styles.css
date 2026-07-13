@@ -5,6 +5,7 @@ html, body {
   min-height: 100vh;
   box-sizing: border-box;
   background-color: #fdfbf7;
+  overflow-x: hidden;
 }
 
 *, *:before, *:after {
